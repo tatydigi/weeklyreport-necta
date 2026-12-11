@@ -183,6 +183,38 @@ body { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 13px; col
 .tb-env .dev i { background: #4a6fd1; }
 .tb-env .prd i { background: #F8006A; }
 .wc-tile.wc-tabelas { border-left-color: #F8006A; }
+
+/* "Como foi a semana" (mockup aprovado em 11/12/2026): 5 cards com o que
+   aconteceu na semana (WeeklyArchive.gs, buildWeekComparisonHtml_). */
+.cw-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+@media (max-width: 980px) { .cw-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .cw-grid { grid-template-columns: 1fr; } }
+.cw {
+  background: #122454; color: #dfe5f5; border-radius: 12px; padding: 16px 16px 14px;
+  position: relative; overflow: hidden; break-inside: avoid; page-break-inside: avoid;
+}
+.cw::after { content: ''; position: absolute; right: -26px; bottom: -26px; width: 80px; height: 80px; border-radius: 50%; background: radial-gradient(circle, rgba(248,0,106,0.28), transparent 70%); }
+.cw-num { font-size: 38px; font-weight: 900; line-height: 1; color: #ff4d94; letter-spacing: -0.02em; }
+.cw-lbl { margin-top: 6px; font-size: 13.5px; font-weight: 800; color: #fff; line-height: 1.25; }
+.cw-det { margin-top: 6px; font-size: 11.5px; line-height: 1.4; color: #c7d2ea; min-height: 32px; position: relative; z-index: 1; }
+.cw-det b { color: #fff; }
+.cw-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.16); margin-top: 8px; overflow: hidden; position: relative; z-index: 1; }
+.cw-bar span { display: block; height: 100%; background: #ff4d94; border-radius: 3px; }
+.cw-prev { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 11px; color: #a9b5d6; position: relative; z-index: 1; }
+.cw-prev .up { color: #6ee7a8; font-weight: 800; }
+.cw-prev .down { color: #fca5a5; font-weight: 800; }
+.cw-prev .eq { color: #c7d2ea; font-weight: 800; }
+.cw.att { background: #fff; color: #15192b; border: 1px solid #f6d9a8; border-left: 4px solid #d97706; }
+.cw.att::after { display: none; }
+.cw.att .cw-num { color: #b45309; }
+.cw.att .cw-lbl { color: #15192b; }
+.cw.att .cw-det { color: #5a6478; }
+.cw.att .cw-det b { color: #15192b; }
+.cw.att .cw-prev { border-top-color: #f3e3c4; color: #8893a8; }
+.cw.att .cw-prev .up { color: #16a34a; }
+.cw.att .cw-prev .down { color: #dc2626; }
+.cw.att .cw-prev .eq { color: #5a6478; }
+.cw-src { margin-top: 12px; font-size: 11px; color: #8893a8; }
 .wc-tile .tb-env { margin-bottom: 6px; }
 
 /* ── Tabelas ── */
@@ -914,7 +946,7 @@ a.jira-link:hover { text-decoration: underline; }
 <!-- COMO FOI A SEMANA: comparativo enxuto com a semana anterior (ver WeeklyArchive.gs) -->
 <div class="section section-week-compare">
   <div class="section-title">Como foi a semana</div>
-<div class="wc-ref">Comparado com: <strong>30/11/2026 a 04/12/2026</strong></div><div class="wc-grid"><div class="wc-tile"><div class="wc-value">18</div><div class="wc-label">Projetos Finalizados (acumulado)</div><span class="wc-delta wc-neutral">= 0</span><span class="wc-prev">antes: 18</span></div><div class="wc-tile"><div class="wc-value">6</div><div class="wc-label">Dashboards em Produção</div><span class="wc-delta wc-bad">▼ -8</span><span class="wc-prev">antes: 14</span></div><div class="wc-tile wc-tabelas"><div class="wc-value">264</div><div class="wc-label">Tabelas Ingeridas no Databricks</div><div class="tb-split" title="184 em dev, 80 em produção"><span class="dev" style="width:69.7%"></span><span class="prd" style="width:30.3%"></span></div><div class="tb-env"><span class="dev"><i></i><b>184</b> dev</span><span class="prd"><i></i><b>80</b> prod</span></div><span class="wc-delta wc-neutral">sem dado anterior</span></div><div class="wc-tile"><div class="wc-value">56</div><div class="wc-label">Documentos Produzidos</div><span class="wc-delta wc-neutral">= 0</span><span class="wc-prev">antes: 56</span></div></div>
+<div class="wc-ref">Comparado com: <strong>30/11/2026 a 04/12/2026</strong></div><div class="cw-grid"><div class="cw"><div class="cw-num">16</div><div class="cw-lbl">avanços entregues</div><div class="cw-det">Em <b>6 frentes</b> de trabalho.</div><div class="cw-prev"><span class="up">▲ +6</span> · semana anterior: 10</div></div><div class="cw"><div class="cw-num">2</div><div class="cw-lbl">entregas em produção</div><div class="cw-det"><b>One Page</b> e <b>Análise de Desvios</b>.</div><div class="cw-prev"><span class="up">▲ +2</span> · semana anterior: 0</div></div><div class="cw"><div class="cw-num">+3</div><div class="cw-lbl">subtarefas concluídas</div><div class="cw-det"><b>79% do projeto</b> concluído (120 subtarefas).</div><div class="cw-bar"><span style="width:79%"></span></div><div class="cw-prev"><span class="up">▲ +2 p.p.</span> · semana anterior: 77%</div></div><div class="cw"><div class="cw-num">2</div><div class="cw-lbl">problemas resolvidos</div><div class="cw-det">Em <b>Estratégia Diretoria · Industrial</b> e <b>Estratégia Diretoria · Produção</b>.</div><div class="cw-prev"><span class="up">▲ +1</span> · semana anterior: 1</div></div><div class="cw att"><div class="cw-num">3</div><div class="cw-lbl">pontos com o cliente</div><div class="cw-det"><b>2</b> aguardando aprovação ou decisão e <b>1</b> impedimento aguardando cliente.</div><div class="cw-prev"><span class="eq">= 0</span> · semana anterior: 3</div></div></div><div class="cw-src">Avanços, entregas em produção, resolvidos e decisões vêm do resumo semanal da equipe; subtarefas, % e impedimentos vêm do Jira.</div>
 </div>
 
 <!-- SEÇÃO 2: STATUS DAS TAREFAS -->
