@@ -733,6 +733,34 @@ a.jira-link:hover { text-decoration: underline; }
 /* Blocos acumulados que vieram do Weekly para o Resumo Gerencial */
 .rg-section .tile-grid.rg-entregas { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
 .rg-section .bn-columns.rg-governanca { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.rg-section .subsection-title.rg-sub { margin-top: 6px; }
+.rg-section .tile-grid.rg-docs { grid-template-columns: repeat(4, 1fr); }
+/* Reunioes com a Necta (Agenda.gs) - cores validadas (dataviz): #4a6fd1 / #e0a21b / #F8006A */
+.rn-card { display: grid; grid-template-columns: 240px 1.25fr 1fr; gap: 28px; background: #fff; border: 1px solid #dbe3f0; border-left: 4px solid #122454; border-radius: 10px; padding: 20px 24px; break-inside: avoid; page-break-inside: avoid; }
+.rn-num { font-size: 52px; font-weight: 800; line-height: 1; color: #122454; }
+.rn-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #122454; margin-top: 6px; }
+.rn-stack { display: flex; gap: 2px; height: 14px; margin: 16px 0 12px; border-radius: 7px; overflow: hidden; }
+.rn-stack span { display: block; }
+.rn-s1 { background: #4a6fd1; } .rn-s2 { background: #e0a21b; } .rn-s3 { background: #F8006A; }
+.rn-leg { list-style: none; margin: 0; padding: 0; font-size: 12.5px; line-height: 1.5; color: #33475b; }
+.rn-leg li { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.rn-leg i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.rn-leg b { margin-left: auto; color: #122454; font-weight: 700; }
+.rn-h { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #5a6a7a; margin-bottom: 12px; }
+.rn-row { display: grid; grid-template-columns: 172px 1fr 28px; align-items: center; gap: 10px; margin: 7px 0; }
+.rn-name { font-size: 12.5px; font-weight: 500; color: #1f2d3d; }
+.rn-track { height: 10px; background: #eef2f8; border-radius: 5px; overflow: hidden; }
+.rn-track span { display: block; height: 100%; background: #F8006A; border-radius: 0 5px 5px 0; }
+.rn-val { font-size: 12.5px; font-weight: 700; color: #122454; text-align: right; }
+.rn-row:hover .rn-track span { background: #c40054; }
+.rn-cols { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; height: 190px; align-items: end; }
+.rn-col { display: flex; flex-direction: column; height: 100%; }
+.rn-bar-wrap { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.rn-bar-wrap span { display: block; width: 100%; background: #122454; border-radius: 4px 4px 0 0; min-height: 2px; }
+.rn-col:hover .rn-bar-wrap span { background: #F8006A; }
+.rn-bar-wrap em { font-size: 11px; font-weight: 700; font-style: normal; color: #122454; margin-bottom: 4px; }
+.rn-m { font-size: 10.5px; font-weight: 500; color: #5a6a7a; text-align: center; margin-top: 6px; border-top: 1px solid #cfd8e6; padding-top: 5px; }
+@media (max-width: 980px) { .rn-card { grid-template-columns: 1fr; } .rg-section .tile-grid.rg-docs { grid-template-columns: repeat(2, 1fr); } }
 .rg-section .bn-columns.rg-governanca .bn-subsection + .bn-subsection { border-left: 0; padding-left: 0; }
 .rg-section .bn-columns.rg-governanca .subsection-title { margin-top: 0; }
 .rg-section .section { padding: 8px 0 0; border-bottom: 0; background: none; }
@@ -1200,25 +1228,17 @@ a.jira-link:hover { text-decoration: underline; }
 <div class="kpi-card amber has-info"><div class="kpi-info" tabindex="0">i</div><div class="kpi-tooltip"><div class="kpi-tooltip-title">Decisões pendentes</div><ul><li>NDAV-269 — A aba de notas usa 2022 e 2023 como referência. O SQL das notas reais está pronto e espera aprovação para entrar no painel. · aguardando aprovação</li><li>NDAV-244 — Desvios, gráfico semanal: só aparece a 1ª semana. Na planilha, o parâmetro &quot;Semana do mês&quot; está em 1 e a aba &quot;Histórico&quot; está desatualizada. Precisa ser ajustado pelo solicitante. · pendente</li></ul></div><div class="kpi-top"><div class="kpi-title">Decisões Pendentes</div><div class="kpi-pill">Destaques</div></div><div><span class="kpi-number">2</span><span class="kpi-unit">itens</span></div><div class="kpi-stats"><div>aguardando aprovação ou decisão</div></div></div></div>
 
   <div class="subsection-title">Governança</div>
-  <div class="bn-columns rg-governanca">
-    <div class="bn-subsection">
-      <div class="subsection-title">Cerimônias e Alinhamentos</div>
-      <div class="tile-grid">
-        <div class="tile salmon"><div class="tile-value">140</div><div class="tile-label">Dailys Realizadas</div></div>
-        <div class="tile salmon"><div class="tile-value">38</div><div class="tile-label">Cadências Semanais</div></div>
-        <div class="tile salmon"><div class="tile-value">11</div><div class="tile-label">Alinhamentos ARSESP</div></div>
-      </div>
-    </div>
-    <div class="bn-subsection">
-      <div class="subsection-title">Documentação</div>
-      <div class="tile-grid">
+  <!-- Dailys, cadencias e alinhamentos ARSESP vivem no bloco de reunioes (Agenda.gs) desde 11/12/2026 -->
+  <div class="subsection-title rg-sub">Documentação</div>
+  <div class="tile-grid rg-docs">
         <div class="tile navy"><div class="tile-value">16</div><div class="tile-label">Atas de Reunião</div></div>
         <div class="tile navy"><div class="tile-value">20</div><div class="tile-label">Documentação Funcional/Técnica</div></div>
         <div class="tile navy"><div class="tile-value">12</div><div class="tile-label">Planilhas / Detalhamentos</div></div>
         <div class="tile navy"><div class="tile-value">8</div><div class="tile-label">Documentos Complementares</div></div>
-      </div>
-    </div>
   </div>
+
+  <div class="subsection-title rg-sub">Reuniões com a Necta</div>
+<div class="rn-card"><div class="rn-hero"><div class="rn-num">268</div><div class="rn-lbl">reuniões com a Necta</div><div class="rn-stack" role="img" aria-label="140 dailys, 38 cadências semanais, 90 reuniões por área"><span class="rn-s1" style="flex:140" title="Dailys: 140"></span><span class="rn-s2" style="flex:38" title="Cadências semanais: 38"></span><span class="rn-s3" style="flex:90" title="Reuniões por área/assunto: 90"></span></div><ul class="rn-leg"><li><i class="rn-s1"></i>Dailys<b>140</b></li><li><i class="rn-s2"></i>Cadências semanais<b>38</b></li><li><i class="rn-s3"></i>Reuniões por área / assunto<b>90</b></li></ul></div><div class="rn-areas"><div class="rn-h">Reuniões por área / assunto · 90</div><div class="rn-row" title="Estratégia: 20 reuniões"><div class="rn-name">Estratégia</div><div class="rn-track"><span style="width:100%"></span></div><div class="rn-val">20</div></div><div class="rn-row" title="Operações e Atendimento: 19 reuniões"><div class="rn-name">Operações e Atendimento</div><div class="rn-track"><span style="width:95%"></span></div><div class="rn-val">19</div></div><div class="rn-row" title="ARSESP / Regulatório: 14 reuniões"><div class="rn-name">ARSESP / Regulatório</div><div class="rn-track"><span style="width:70%"></span></div><div class="rn-val">14</div></div><div class="rn-row" title="Dados e Integrações: 12 reuniões"><div class="rn-name">Dados e Integrações</div><div class="rn-track"><span style="width:60%"></span></div><div class="rn-val">12</div></div><div class="rn-row" title="Medição: 8 reuniões"><div class="rn-name">Medição</div><div class="rn-track"><span style="width:40%"></span></div><div class="rn-val">8</div></div><div class="rn-row" title="Pessoas e Cultura: 6 reuniões"><div class="rn-name">Pessoas e Cultura</div><div class="rn-track"><span style="width:30%"></span></div><div class="rn-val">6</div></div><div class="rn-row" title="Suprimentos e Contratos: 4 reuniões"><div class="rn-name">Suprimentos e Contratos</div><div class="rn-track"><span style="width:20%"></span></div><div class="rn-val">4</div></div><div class="rn-row" title="Riscos: 4 reuniões"><div class="rn-name">Riscos</div><div class="rn-track"><span style="width:20%"></span></div><div class="rn-val">4</div></div><div class="rn-row" title="Outros: 3 reuniões"><div class="rn-name">Outros</div><div class="rn-track"><span style="width:15%"></span></div><div class="rn-val">3</div></div></div><div class="rn-months"><div class="rn-h">Reuniões por área / assunto · por mês</div><div class="rn-cols"><div class="rn-col" title="jan/2026: 2 reuniões"><div class="rn-bar-wrap"><span style="height:13.3%"></span></div><div class="rn-m">jan</div></div><div class="rn-col" title="fev/2026: 4 reuniões"><div class="rn-bar-wrap"><span style="height:26.7%"></span></div><div class="rn-m">fev</div></div><div class="rn-col" title="mar/2026: 9 reuniões"><div class="rn-bar-wrap"><span style="height:60%"></span></div><div class="rn-m">mar</div></div><div class="rn-col" title="abr/2026: 5 reuniões"><div class="rn-bar-wrap"><span style="height:33.3%"></span></div><div class="rn-m">abr</div></div><div class="rn-col" title="mai/2026: 15 reuniões"><div class="rn-bar-wrap"><em>15</em><span style="height:100%"></span></div><div class="rn-m">mai</div></div><div class="rn-col" title="jun/2026: 10 reuniões"><div class="rn-bar-wrap"><span style="height:66.7%"></span></div><div class="rn-m">jun</div></div><div class="rn-col" title="jul/2026: 6 reuniões"><div class="rn-bar-wrap"><span style="height:40%"></span></div><div class="rn-m">jul</div></div><div class="rn-col" title="ago/2026: 7 reuniões"><div class="rn-bar-wrap"><span style="height:46.7%"></span></div><div class="rn-m">ago</div></div><div class="rn-col" title="set/2026: 12 reuniões"><div class="rn-bar-wrap"><span style="height:80%"></span></div><div class="rn-m">set</div></div><div class="rn-col" title="out/2026: 13 reuniões"><div class="rn-bar-wrap"><span style="height:86.7%"></span></div><div class="rn-m">out</div></div><div class="rn-col" title="nov/2026: 4 reuniões"><div class="rn-bar-wrap"><span style="height:26.7%"></span></div><div class="rn-m">nov</div></div><div class="rn-col" title="dez/2026: 3 reuniões"><div class="rn-bar-wrap"><em>3</em><span style="height:20%"></span></div><div class="rn-m">dez</div></div></div></div></div>
 
   <div class="subsection-title">Áreas Beneficiadas pelas Entregas</div>
   <div class="rg-areas">
