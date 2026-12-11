@@ -917,7 +917,7 @@ a.jira-link:hover { text-decoration: underline; }
 @media print {
   .tab-pane[data-tab-pane="report"] { display: block !important; }
   .tab-pane[data-tab-pane="resumo"] { display: none !important; }
-  .tab-pane[data-tab-pane="retro"] { display: none !important; }
+  .tab-pane[data-tab-pane="extra"] { display: none !important; }
 }
 
 /* Seletor de semana (arquivo semanal) - dentro do chip "Semana" do
@@ -1562,8 +1562,8 @@ a.jira-link:hover { text-decoration: underline; }
   }
 
   function showTab(tab) {
-    var temRetro = !!document.querySelector('.tab-pane[data-tab-pane="retro"]');
-    activeTab = tab === 'report' ? 'report' : (tab === 'retro' && temRetro ? 'retro' : 'resumo');
+    var temExtra = !!document.querySelector('.tab-pane[data-tab-pane="extra"]');
+    activeTab = tab === 'report' ? 'report' : (tab === 'extra' && temExtra ? 'extra' : 'resumo');
     document.querySelectorAll('.report-tab').forEach(function(b) {
       b.setAttribute('aria-selected', String(b.dataset.tab === activeTab));
     });
@@ -1574,8 +1574,8 @@ a.jira-link:hover { text-decoration: underline; }
 
   function initReportTabs() {
     if (!document.querySelector('.tab-pane')) return;
-    var tab = INITIAL_TAB === 'report' || INITIAL_TAB === 'retro' ? INITIAL_TAB : 'resumo';
-    if (location.hash === '#report' || location.hash === '#resumo' || location.hash === '#retro') tab = location.hash.slice(1);
+    var tab = INITIAL_TAB === 'report' || INITIAL_TAB === 'extra' ? INITIAL_TAB : 'resumo';
+    if (location.hash === '#report' || location.hash === '#resumo' || location.hash === '#extra') tab = location.hash.slice(1);
     showTab(tab);
     document.querySelectorAll('.report-tab').forEach(function(b) {
       b.onclick = function() {
@@ -1627,9 +1627,9 @@ a.jira-link:hover { text-decoration: underline; }
       '</head><body>' + (headerEl ? headerEl.outerHTML : '') + sectionEl.outerHTML + '</body></html>');
   }
 
-  /** PDF da Retrospectiva: so a aba dela (tem cabecalho proprio). */
-  function printRetrospectiva() {
-    var paneEl = document.querySelector('.tab-pane[data-tab-pane="retro"]');
+  /** PDF da aba extra (quando existir): so o conteudo dela, que tem cabecalho proprio. */
+  function printAbaExtra() {
+    var paneEl = document.querySelector('.tab-pane[data-tab-pane="extra"]');
     var styleEl = document.querySelector('style');
     var overrideCss = '<style>body{padding:0 8mm;background:#fff;} @page{size:A3;margin:8mm;}</style>';
     openPrintWindow('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + document.title + '</title>' +
@@ -1640,7 +1640,7 @@ a.jira-link:hover { text-decoration: underline; }
     var btn = document.getElementById('btn-print');
     if (!btn) return;
     btn.onclick = function() {
-      if (activeTab === 'retro' && document.getElementById('retrospectiva-section')) printRetrospectiva();
+      if (activeTab === 'extra' && document.querySelector('.tab-pane[data-tab-pane="extra"]')) printAbaExtra();
       else if (activeTab === 'resumo' && document.getElementById('resumo-gerencial-section')) printResumoGerencial();
       else printWeeklyReport();
     };
