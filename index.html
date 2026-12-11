@@ -917,6 +917,7 @@ a.jira-link:hover { text-decoration: underline; }
 @media print {
   .tab-pane[data-tab-pane="report"] { display: block !important; }
   .tab-pane[data-tab-pane="resumo"] { display: none !important; }
+  .tab-pane[data-tab-pane="retro"] { display: none !important; }
 }
 
 /* Seletor de semana (arquivo semanal) - dentro do chip "Semana" do
@@ -988,13 +989,14 @@ a.jira-link:hover { text-decoration: underline; }
         <span class="hdr-week-text">07/12/2026 a 11/12/2026</span>
         <span class="week-nav" id="week-nav"></span>
       </div>
-      <span class="hdr-chip"><span class="hdr-live-dot"></span><span class="k">Jira</span>atualizado em 11/12/2026 às 15:16</span>
+      <span class="hdr-chip"><span class="hdr-live-dot"></span><span class="k">Jira</span>atualizado em 11/12/2026 às 17:56</span>
     </div>
   </div>
   <div class="hdr-bar no-print">
     <div class="report-tabs" role="tablist">
       <button class="report-tab" role="tab" data-tab="resumo">📊 Resumo Gerencial</button>
       <button class="report-tab" role="tab" data-tab="report">📄 Weekly Report</button>
+
     </div>
     <button class="hdr-print" id="btn-print">🖨️ Imprimir / Exportar PDF</button>
   </div>
@@ -1013,7 +1015,7 @@ a.jira-link:hover { text-decoration: underline; }
   <h1>REPORT SEMANAL</h1>
   <h2>[DGGNCT002] Squad Dados &nbsp;·&nbsp; NECTA</h2>
   <div class="date-badge">Semana de referência: 07/12/2026 a 11/12/2026</div>
-  <div class="last-updated">Dados do Jira atualizados em: 11/12/2026 às 15:16</div>
+  <div class="last-updated">Dados do Jira atualizados em: 11/12/2026 às 17:56</div>
 </div>
 
 <!-- COMO FOI A SEMANA: comparativo enxuto com a semana anterior (ver WeeklyArchive.gs) -->
@@ -1280,6 +1282,8 @@ a.jira-link:hover { text-decoration: underline; }
 
 </div>
 </div>
+
+
 
 <script>
 (function() {
@@ -1558,7 +1562,8 @@ a.jira-link:hover { text-decoration: underline; }
   }
 
   function showTab(tab) {
-    activeTab = tab === 'report' ? 'report' : 'resumo';
+    var temRetro = !!document.querySelector('.tab-pane[data-tab-pane="retro"]');
+    activeTab = tab === 'report' ? 'report' : (tab === 'retro' && temRetro ? 'retro' : 'resumo');
     document.querySelectorAll('.report-tab').forEach(function(b) {
       b.setAttribute('aria-selected', String(b.dataset.tab === activeTab));
     });
@@ -1569,8 +1574,8 @@ a.jira-link:hover { text-decoration: underline; }
 
   function initReportTabs() {
     if (!document.querySelector('.tab-pane')) return;
-    var tab = INITIAL_TAB === 'report' ? 'report' : 'resumo';
-    if (location.hash === '#report' || location.hash === '#resumo') tab = location.hash.slice(1);
+    var tab = INITIAL_TAB === 'report' || INITIAL_TAB === 'retro' ? INITIAL_TAB : 'resumo';
+    if (location.hash === '#report' || location.hash === '#resumo' || location.hash === '#retro') tab = location.hash.slice(1);
     showTab(tab);
     document.querySelectorAll('.report-tab').forEach(function(b) {
       b.onclick = function() {
@@ -1622,11 +1627,21 @@ a.jira-link:hover { text-decoration: underline; }
       '</head><body>' + (headerEl ? headerEl.outerHTML : '') + sectionEl.outerHTML + '</body></html>');
   }
 
+  /** PDF da Retrospectiva: so a aba dela (tem cabecalho proprio). */
+  function printRetrospectiva() {
+    var paneEl = document.querySelector('.tab-pane[data-tab-pane="retro"]');
+    var styleEl = document.querySelector('style');
+    var overrideCss = '<style>body{padding:0 8mm;background:#fff;} @page{size:A3;margin:8mm;}</style>';
+    openPrintWindow('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + document.title + '</title>' +
+      (styleEl ? styleEl.outerHTML : '') + overrideCss + '</head><body>' + paneEl.innerHTML + '</body></html>');
+  }
+
   function initPrintButton() {
     var btn = document.getElementById('btn-print');
     if (!btn) return;
     btn.onclick = function() {
-      if (activeTab === 'resumo' && document.getElementById('resumo-gerencial-section')) printResumoGerencial();
+      if (activeTab === 'retro' && document.getElementById('retrospectiva-section')) printRetrospectiva();
+      else if (activeTab === 'resumo' && document.getElementById('resumo-gerencial-section')) printResumoGerencial();
       else printWeeklyReport();
     };
   }
